@@ -1,0 +1,310 @@
+/* HC Side Rail - self-contained styles.
+   Every rule is scoped to #hcr-rail or #hcr-qrbox, and the root resets with
+   all:initial, so the theme (Blocksy) cannot leak in and the rail cannot leak out. */
+
+#hcr-rail,
+#hcr-qrbox {
+	all: initial;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+#hcr-rail *,
+#hcr-rail *::before,
+#hcr-rail *::after,
+#hcr-qrbox *,
+#hcr-qrbox *::before,
+#hcr-qrbox *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: inherit;
+}
+
+#hcr-rail {
+	position: fixed;
+	z-index: 99998;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	box-sizing: border-box;
+	width: var(--hcr-w, 78px);
+	padding: 9px 6px;
+	background: #ffffff;
+	border: 1px solid #ebedf1;
+	border-radius: 20px;
+	box-shadow: 0 10px 34px rgba(16, 24, 40, 0.12);
+	right: var(--hcr-x, 24px);
+	top: 50%;
+	transform: translateY(-50%);
+	transition: width 0.18s ease, height 0.18s ease, border-radius 0.18s ease, padding 0.18s ease;
+}
+
+#hcr-rail.hcr-left {
+	left: var(--hcr-x, 24px);
+	right: auto;
+}
+
+#hcr-rail.hcr-bottom {
+	top: auto;
+	bottom: var(--hcr-y, 24px);
+	transform: none;
+}
+
+#hcr-rail .hcr-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	padding: 6px 2px 7px;
+	border: 0;
+	border-radius: 13px;
+	background: transparent;
+	cursor: pointer;
+	text-decoration: none;
+	text-transform: none;
+	letter-spacing: normal;
+	transition: background 0.14s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#hcr-rail .hcr-item:hover {
+	background: #f5f6f8;
+}
+
+#hcr-rail .hcr-item:focus-visible {
+	outline: 2px solid #1972f5;
+	outline-offset: 1px;
+}
+
+#hcr-rail .hcr-ic {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	transition: background 0.14s ease, color 0.14s ease;
+}
+
+#hcr-rail .hcr-ic svg {
+	display: block;
+	width: 20px;
+	height: 20px;
+}
+
+#hcr-rail .hcr-tx {
+	font-size: 11px;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	text-transform: none;
+	color: #5f5e5a;
+	white-space: nowrap;
+}
+
+#hcr-rail .hcr-item:hover .hcr-tx {
+	color: #2c2c2a;
+}
+
+#hcr-rail.hcr-style-solid .hcr-ic {
+	background: var(--c, #2c2c2a);
+	color: #ffffff;
+}
+
+#hcr-rail.hcr-style-line .hcr-ic {
+	background: transparent;
+	color: #3a3a38;
+}
+
+#hcr-rail.hcr-style-line .hcr-item:hover .hcr-ic {
+	color: var(--c, #2c2c2a);
+}
+
+/* Bare: no circle at all, larger darker strokes, hover stays monochrome. */
+#hcr-rail.hcr-style-bare .hcr-ic {
+	background: transparent;
+	color: #2c2c2a;
+}
+
+#hcr-rail.hcr-style-bare .hcr-ic svg {
+	width: 23px;
+	height: 23px;
+}
+
+#hcr-rail.hcr-style-bare .hcr-tx {
+	font-size: 12px;
+	color: #3a3a38;
+}
+
+#hcr-rail.hcr-style-bare .hcr-item:hover .hcr-ic {
+	color: #2c2c2a;
+}
+
+#hcr-rail.hcr-style-tint .hcr-ic {
+	background: #f2f3f5;
+	background: color-mix(in srgb, var(--c, #2c2c2a) 12%, #ffffff);
+	color: var(--c, #2c2c2a);
+}
+
+#hcr-rail .hcr-sep {
+	flex: 0 0 1px;
+	width: 34px;
+	height: 1px;
+	margin: 5px auto;
+	background: #edeff3;
+}
+
+#hcr-rail .hcr-mini {
+	display: none;
+	width: 100%;
+	height: 100%;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	background: transparent;
+	color: #5f5e5a;
+	cursor: pointer;
+	border-radius: 50%;
+}
+
+#hcr-rail .hcr-mini svg {
+	width: 20px;
+	height: 20px;
+}
+
+#hcr-rail .hcr-mini:hover {
+	background: #f5f6f8;
+}
+
+#hcr-rail.hcr-collapsed {
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border-radius: 50%;
+	overflow: hidden;
+}
+
+#hcr-rail.hcr-collapsed .hcr-item,
+#hcr-rail.hcr-collapsed .hcr-sep {
+	display: none;
+}
+
+#hcr-rail.hcr-collapsed .hcr-mini {
+	display: flex;
+}
+
+#hcr-rail .hcr-mini img {
+	display: block;
+	width: 26px;
+	height: 26px;
+	object-fit: contain;
+	border-radius: 50%;
+}
+
+#hcr-rail.hcr-collapsed.hcr-mini-brand {
+	border-color: transparent;
+	background: var(--hcr-c, #1972f5);
+	box-shadow: 0 10px 26px rgba(16, 24, 40, 0.22);
+}
+
+#hcr-rail.hcr-collapsed.hcr-mini-brand .hcr-mini {
+	color: #ffffff;
+}
+
+#hcr-rail.hcr-collapsed.hcr-mini-brand .hcr-mini:hover {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+#hcr-rail.hcr-collapsed.hcr-shape-rounded {
+	border-radius: 14px;
+}
+
+#hcr-rail.hcr-collapsed.hcr-shape-rounded .hcr-mini {
+	border-radius: 14px;
+}
+
+#hcr-qrbox {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: rgba(15, 20, 30, 0.5);
+}
+
+#hcr-qrbox[hidden] {
+	display: none !important;
+}
+
+#hcr-qrbox.is-open {
+	display: flex;
+}
+
+#hcr-qrbox .hcr-qr-card {
+	position: relative;
+	width: 262px;
+	padding: 14px;
+	background: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 18px 48px rgba(16, 24, 40, 0.24);
+}
+
+#hcr-qrbox .hcr-qr-card img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+	background: #f5f6f8;
+}
+
+#hcr-qrbox .hcr-qr-close {
+	position: absolute;
+	top: -10px;
+	right: -10px;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: 50%;
+	background: #ffffff;
+	color: #5f5e5a;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 4px 14px rgba(16, 24, 40, 0.18);
+}
+
+@media (max-width: 768px) {
+	#hcr-rail {
+		right: 12px;
+		width: 56px;
+		padding: 6px;
+		border-radius: 18px;
+	}
+
+	#hcr-rail.hcr-left {
+		left: 12px;
+		right: auto;
+	}
+
+	#hcr-rail .hcr-tx {
+		display: none;
+	}
+
+	#hcr-rail .hcr-item {
+		gap: 0;
+		padding: 6px 0;
+	}
+
+	#hcr-rail .hcr-sep {
+		width: 26px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#hcr-rail,
+	#hcr-rail * {
+		transition: none !important;
+	}
+}

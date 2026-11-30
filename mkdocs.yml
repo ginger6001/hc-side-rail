@@ -1,0 +1,14 @@
+site_name: HC Side Rail
+site_url: https://hc-side-rail.readthedocs.io/en/latest/
+repo_url: https://github.com/ginger6001/hc-side-rail
+nav:
+  - Home: index.md
+theme:
+  name: mkdocs
+
+
+
+
+
+
+
